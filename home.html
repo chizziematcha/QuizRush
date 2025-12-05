@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizRush - Belajar Seru Dapat Poin!</title>
+    <link rel="stylesheet" href="style/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-bolt"></i>
+                <span>QuizRush</span>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#welcome" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                <a href="#rushquiz" class="nav-link"><i class="fas fa-brain"></i> RushQuiz</a>
+                <a href="#rushpoints" class="nav-link"><i class="fas fa-coins"></i> RushPoints</a>
+                <a href="#rushplus" class="nav-link"><i class="fas fa-crown"></i> Rush+</a>
+            </div>
+            
+            <div class="nav-user">
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+                <div class="user-info">
+                    <span class="username" id="usernameDisplay">User</span>
+                    <span class="user-points">
+                        <i class="fas fa-coins"></i> <span id="pointsDisplay">0</span> pts
+                    </span>
+                </div>
+                <button class="btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="welcome" class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Halo, <span id="userName">Pahlawan Quiz!</span> 🎉</h1>
+                    <p class="hero-subtitle">Siap tingkatkan pengetahuan dan kumpulkan poin hari ini?</p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon points"><i class="fas fa-coins"></i></div>
+                            <div class="stat-details">
+                                <h4>RushPoints</h4>
+                                <div class="stat-value" id="welcomePoints">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon streak"><i class="fas fa-fire"></i></div>
+                            <div class="stat-details">
+                                <h4>Daily Streak</h4>
+                                <div class="stat-value" id="welcomeStreak">0 hari</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon rank"><i class="fas fa-trophy"></i></div>
+                            <div class="stat-details">
+                                <h4>Ranking</h4>
+                                <div class="stat-value" id="welcomeRank">#-</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon quizzes"><i class="fas fa-check-circle"></i></div>
+                            <div class="stat-details">
+                                <h4>Quiz Selesai</h4>
+                                <div class="stat-value" id="welcomeQuizzes">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-actions">
+                        <button class="btn-primary start-learning"><i class="fas fa-play"></i> Mulai Belajar Sekarang</button>
+                        <button class="btn-secondary see-leaderboard"><i class="fas fa-chart-bar"></i> Lihat Leaderboard</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rushquiz" class="quiz-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-brain"></i> RushQuiz</h2>
+                    <p class="section-subtitle">Pilih mata pelajaran favoritmu dan mulai challenge!</p>
+                </div>
+                
+                <div class="subject-grid">
+                    <div class="subject-card" data-subject="matematika">
+                        <div class="subject-header">
+                            <div class="subject-icon math"><i class="fas fa-calculator"></i></div>
+                            <div class="subject-info">
+                                <h3>Matematika</h3>
+                                <span class="subject-status">Tersedia</span>
+                            </div>
+                        </div>
+                        <p class="subject-desc">Aljabar, Geometri, Trigonometri, Kalkulus</p>
+                        <div class="subject-grades">
+                            <button class="grade-btn" data-grade="10">
+                                <span>Kelas 10</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                            <button class="grade-btn" data-grade="11">
+                                <span>Kelas 11</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                            <button class="grade-btn" data-grade="12">
+                                <span>Kelas 12</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-card" data-subject="fisika">
+                        <div class="subject-header">
+                            <div class="subject-icon physics"><i class="fas fa-atom"></i></div>
+                            <div class="subject-info">
+                                <h3>Fisika</h3>
+                                <span class="subject-status">Tersedia</span>
+                            </div>
+                        </div>
+                        <p class="subject-desc">Mekanika, Listrik, Magnet, Gelombang</p>
+                        <div class="subject-grades">
+                            <button class="grade-btn" data-grade="10">
+                                <span>Kelas 10</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                            <button class="grade-btn" data-grade="11">
+                                <span>Kelas 11</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                            <button class="grade-btn" data-grade="12">
+                                <span>Kelas 12</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-card" data-subject="kimia">
+                        <div class="subject-header">
+                            <div class="subject-icon chemistry"><i class="fas fa-flask"></i></div>
+                            <div class="subject-info">
+                                <h3>Kimia</h3>
+                                <span class="subject-status">Tersedia</span>
+                            </div>
+                        </div>
+                        <p class="subject-desc">Stoikiometri, Reaksi Kimia, Organik</p>
+                        <div class="subject-grades">
+                            <button class="grade-btn" data-grade="10">
+                                <span>Kelas 10</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                            <button class="grade-btn" data-grade="11">
+                                <span>Kelas 11</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                            <button class="grade-btn" data-grade="12">
+                                <span>Kelas 12</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-card" data-subject="biologi">
+                        <div class="subject-header">
+                            <div class="subject-icon biology"><i class="fas fa-dna"></i></div>
+                            <div class="subject-info">
+                                <h3>Biologi</h3>
+                                <span class="subject-status">Tersedia</span>
+                            </div>
+                        </div>
+                        <p class="subject-desc">Sel, Genetika, Ekosistem, Evolusi</p>
+                        <div class="subject-grades">
+                            <button class="grade-btn" data-grade="10">
+                                <span>Kelas 10</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                            <button class="grade-btn" data-grade="11">
+                                <span>Kelas 11</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                            <button class="grade-btn" data-grade="12">
+                                <span>Kelas 12</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-card" data-subject="indonesia">
+                        <div class="subject-header">
+                            <div class="subject-icon indonesian"><i class="fas fa-book"></i></div>
+                            <div class="subject-info">
+                                <h3>Bahasa Indonesia</h3>
+                                <span class="subject-status">Tersedia</span>
+                            </div>
+                        </div>
+                        <p class="subject-desc">Tata Bahasa, Sastra, Menulis, Membaca</p>
+                        <div class="subject-grades">
+                            <button class="grade-btn" data-grade="10">
+                                <span>Kelas 10</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                            <button class="grade-btn" data-grade="11">
+                                <span>Kelas 11</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                            <button class="grade-btn" data-grade="12">
+                                <span>Kelas 12</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="subject-card" data-subject="inggris">
+                        <div class="subject-header">
+                            <div class="subject-icon english"><i class="fas fa-language"></i></div>
+                            <div class="subject-info">
+                                <h3>Bahasa Inggris</h3>
+                                <span class="subject-status">Tersedia</span>
+                            </div>
+                        </div>
+                        <p class="subject-desc">Grammar, Vocabulary, Reading, Writing</p>
+                        <div class="subject-grades">
+                            <button class="grade-btn" data-grade="10">
+                                <span>Kelas 10</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                            <button class="grade-btn" data-grade="11">
+                                <span>Kelas 11</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                            <button class="grade-btn" data-grade="12">
+                                <span>Kelas 12</span>
+                                <span class="grade-points">75-150 pts</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quiz-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Waktu Belajar Total</h4>
+                            <p id="totalStudyTime">0 menit</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-percentage"></i>
+                        <div>
+                            <h4>Akurasi Rata-rata</h4>
+                            <p id="avgAccuracy">0%</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rushpoints" class="points-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-coins"></i> RushPoints</h2>
+                    <p class="section-subtitle">Kumpulkan poin, tukarkan dengan hadiah spesial!</p>
+                </div>
+                
+                <div class="points-dashboard">
+                    <div class="points-display">
+                    <div class="points-circle">
+                    <div class="points-value" id="pointsValue">0</div>
+                    <div class="points-label">Total Poin</div>
+                </div>
+                <div class="points-actions">
+                    <button class="btn-points"><i class="fas fa-history"></i> Riwayat</button>
+                </div>
+                </div>
+                
+                <div class="leaderboard-mini">
+                    <h3><i class="fas fa-trophy"></i> Top 5 Leaderboard</h3>
+                    <div class="leaderboard-list" id="leaderboardList"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rushplus" class="premium-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-crown"></i> Rush+</h2>
+                    <p class="section-subtitle">Tukarkan poin untuk akses konten premium!</p>
+                </div>
+                
+                <div class="premium-grid">
+                    <div class="premium-card featured">
+                        <div class="premium-badge">BEST VALUE</div>
+                        <div class="premium-icon"><i class="fas fa-video"></i></div>
+                        <h3>Video Matematika Premium</h3>
+                        <p class="premium-desc">Pembahasan lengkap dari tutor terbaik</p>
+                        <div class="premium-price">
+                            <i class="fas fa-coins"></i>
+                            <span>120 Points</span>
+                        </div>
+                        <button class="btn-premium"><i class="fas fa-shopping-cart"></i> Tukar Sekarang</button>
+                    </div>
+                    
+                    <div class="premium-card">
+                        <div class="premium-icon"><i class="fas fa-book"></i></div>
+                        <h3>Modul Fisika Lengkap</h3>
+                        <p class="premium-desc">Rangkuman materi + soal HOTS</p>
+                        <div class="premium-price">
+                            <i class="fas fa-coins"></i>
+                            <span>100 Points</span>
+                        </div>
+                        <button class="btn-premium"><i class="fas fa-shopping-cart"></i> Tukar</button>
+                    </div>
+                    
+                    <div class="premium-card">
+                        <div class="premium-icon"><i class="fas fa-clipboard-check"></i></div>
+                        <h3>Tryout UTBK Premium</h3>
+                        <p class="premium-desc">Simulasi lengkap dengan pembahasan</p>
+                        <div class="premium-price">
+                            <i class="fas fa-coins"></i>
+                            <span>200 Points</span>
+                        </div>
+                        <button class="btn-premium"><i class="fas fa-shopping-cart"></i> Tukar</button>
+                    </div>
+                    
+                    <div class="premium-card">
+                        <div class="premium-icon"><i class="fas fa-comments"></i></div>
+                        <h3>Konsultasi 1-on-1</h3>
+                        <p class="premium-desc">30 menit dengan tutor ahli</p>
+                        <div class="premium-price">
+                            <i class="fas fa-coins"></i>
+                            <span>150 Points</span>
+                        </div>
+                        <button class="btn-premium"><i class="fas fa-shopping-cart"></i> Tukar</button>
+                    </div>
+                </div>
+                
+                <div class="points-info">
+                    <h3><i class="fas fa-lightbulb"></i> Cara Dapat Poin Cepat</h3>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <i class="fas fa-brain"></i>
+                            <h4>Kerjakan Quiz</h4>
+                            <p>5-10 poin per soal benar</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-fire"></i>
+                            <h4>Jaga Streak</h4>
+                            <p>Bonus 50 poin tiap 3 hari</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-trophy"></i>
+                            <h4>Raih Peringkat</h4>
+                            <p>Bonus mingguan top 10</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-star"></i>
+                            <h4>Dapat Achievement</h4>
+                            <p>100-500 poin per achievement</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-bolt"></i>
+                    <span>QuizRush</span>
+                </div>
+                <p class="footer-tagline">Belajar seru, dapat poin, jadi juara! 🏆</p>
+                <div class="footer-links">
+                    <a href="#welcome">Home</a>
+                    <a href="#rushquiz">RushQuiz</a>
+                    <a href="#rushpoints">RushPoints</a>
+                    <a href="#rushplus">Rush+</a>
+                </div>
+                <p class="footer-copyright">
+                    © 2025 QuizRush. Made with <i class="fas fa-heart"></i> for students.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="data/users.js"></script>
+    <script src="data/quiz-data.js"></script>
+    <script src="script/auth.js"></script>
+    <script src="script/app.js"></script>
+    <script src="script/quiz.js"></script>
+
+    <div id="notification" class="notification"></div>
+</body>
+</html>
